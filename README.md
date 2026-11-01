@@ -96,6 +96,7 @@ Chrome headless --print-to-pdf  → 各版本 PDF
 |---|---|
 | `scripts/build_deepinfer.py` | 翻译并生成《DeepSeek V4.1 Flash 推理部署技术问答》中英对照 HTML |
 | `scripts/build_zhihu_report.py` | 翻译并生成《DeepSeek V4.1 Flash 大规模推理部署实践》（知乎技术报告）中英对照 HTML（中文原文在上、英文译文在下） |
+| `scripts/build_superagent.py` | 翻译并生成《Super-agent 设计探索》中英对照 HTML（中文原文取自微信、英文采用官方 @ X 机器翻译；13 张官方配图 + 7.1 节消融实验双语数据表内联） |
 
 ---
 
@@ -128,7 +129,31 @@ PDF：[`pdf/DeepSeek-V4.1-Flash-大规模推理部署实践-中英对照.pdf`](p
 
 ---
 
-## 7. 免责声明
+## 7. Super-agent 设计探索技术报告（新增）
+
+> 译自 DeepSeek Harness 团队于 **2026-10-31** 发布的技术报告
+> [《Super-agent 设计探索：迈向更自主的 Agent 系统》](https://mp.weixin.qq.com/s/zoS7GlReWPhfCjENGxXCdg)
+> （微信原文）；英文为官方版本（[@DeepSeekHarness @ X](https://x.com/DeepSeekHarness/status/2116857257245987236)），本页直接采用官方英文译文（页面内注明为机器翻译）。
+
+在线页面：[`Super-agent-设计探索-中英对照.html`](Super-agent-设计探索-中英对照.html)
+PDF：[`pdf/Super-agent-设计探索-中英对照.pdf`](pdf/Super-agent-设计探索-中英对照.pdf)
+
+这是 DeepSeek 在 V4.1 Flash 推理系统之后，对**比单任务 Agent 更自主的 Agent 系统（Super-agent）**的设计探索，提出一套可落地的架构范式，而非单一模型报告。核心内容：
+
+- **双层架构（Router / Worker）**：Router 负责意图理解与任务编排，Worker 负责具体执行；避免单体 Agent 在长任务中上下文膨胀与失控。
+- **事件驱动**：两级事件过滤、订阅直通、Inline & Spill 链式召回、投机执行，支撑实时与异步混合负载。
+- **全双工多信道交互**：并行多通道通信，打破单轮请求-响应瓶颈。
+- **计算-状态-环境分离（存算分离 / BYOM）**：执行逻辑与状态存储解耦，支持状态外置与自定义模型接入。
+- **外部 Watchdog**：独立健康监控与干预，保障长周期任务的安全与可控。
+- **初步实验**：给出核心调度与路由机制的消融数据（7.1 节含双语数据表：4 种设计 × p50/p95 时延与 cache-read token 用量）。
+
+全篇 9 个 H2 章节、16 个 H3 子节，**13 张官方架构与实验配图（取自 @ X 媒体）**与 7.1 节消融实验双语数据表均已内联；中文原文在上、英文官方译文在下。
+
+保真度说明：① 中文为**微信原文**、英文为官方**机器译文**（页面已标注 "This is a machine translation"）；② 13 张配图取自官方 @ X 媒体，非重绘；③ 7.1 节消融数据表为双语对照；④ 专有名词（Router / Worker / Watchdog / BYOM 等）保留英文。
+
+---
+
+## 8. 免责声明
 
 - 原报告著作权归 **DeepSeek-AI** 所有。本仓库收录官方原文以方便查阅，并提供**非官方**的中文译本与重排版，
   **仅供学习与技术交流**，不得用于商业用途。
