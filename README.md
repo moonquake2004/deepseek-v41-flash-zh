@@ -97,6 +97,7 @@ Chrome headless --print-to-pdf  → 各版本 PDF
 | `scripts/build_deepinfer.py` | 翻译并生成《DeepSeek V4.1 Flash 推理部署技术问答》中英对照 HTML |
 | `scripts/build_zhihu_report.py` | 翻译并生成《DeepSeek V4.1 Flash 大规模推理部署实践》（知乎技术报告）中英对照 HTML（中文原文在上、英文译文在下） |
 | `scripts/build_superagent.py` | 翻译并生成《Super-agent 设计探索》中英对照 HTML（中文原文取自微信、英文采用官方 @ X 机器翻译；13 张官方配图 + 7.1 节消融实验双语数据表内联） |
+| `scripts/build_dsec.py` | 生成《DeepSeek Elastic Compute (DSec)》英文重排版、中文全译本与中英对照 HTML（含 13 张裁切插图与 3 张结构化数据表） |
 
 ---
 
@@ -153,7 +154,22 @@ PDF：[`pdf/Super-agent-设计探索-中英对照.pdf`](pdf/Super-agent-设计�
 
 ---
 
-## 8. 免责声明
+## 8. DeepSeek Elastic Compute (DSec) 技术报告（新增）
+
+> 收录 **DeepSeek-AI & Tsinghua University** 发布的 *DeepSeek Elastic Compute (DSec): A Sandbox Infrastructure for Effective Agentic Training at Scale*（[arXiv:2609.22978](https://arxiv.org/abs/2609.22978)，31 页 A4）的**官方英文原版 PDF**，以及据此制作的三个衍生版本：**英文重排版**、**中文全译本**、**中英对照版**（HTML + PDF）。
+
+| 版本 | 网页版 | PDF | 页数 |
+|---|---|---|---|
+| **官方英文原版** | – | [`pdf/DeepSeek-Elastic-Compute-Original.pdf`](pdf/DeepSeek-Elastic-Compute-Original.pdf) | 31 |
+| **英文重排版** | [`DeepSeek-Elastic-Compute-Technical-Report-English.html`](DeepSeek-Elastic-Compute-Technical-Report-English.html) | [`pdf/DeepSeek-Elastic-Compute-Technical-Report-English.pdf`](pdf/DeepSeek-Elastic-Compute-Technical-Report-English.pdf) | 33 |
+| **中文全译本** | [`DeepSeek-Elastic-Compute-技术报告-中文译本.html`](DeepSeek-Elastic-Compute-技术报告-中文译本.html) | [`pdf/DeepSeek-Elastic-Compute-技术报告-中文译本.pdf`](pdf/DeepSeek-Elastic-Compute-技术报告-中文译本.pdf) | 27 |
+| **中英对照版** | [`DeepSeek-Elastic-Compute-技术报告-中英对照.html`](DeepSeek-Elastic-Compute-技术报告-中英对照.html) | [`pdf/DeepSeek-Elastic-Compute-技术报告-中英对照版.pdf`](pdf/DeepSeek-Elastic-Compute-技术报告-中英对照版.pdf) | 57 |
+
+全篇涵盖摘要、正文第 1–10 章及 56 篇参考文献，内联原报告全部 **13 幅插图**（`figs/dsec/fig-01.png` – `fig-13.png`）与 **3 张数据表**。
+
+---
+
+## 9. 免责声明
 
 - 原报告著作权归 **DeepSeek-AI** 所有。本仓库收录官方原文以方便查阅，并提供**非官方**的中文译本与重排版，
   **仅供学习与技术交流**，不得用于商业用途。
